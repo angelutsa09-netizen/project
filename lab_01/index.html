@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS — Панель управления</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header__logo">
+      <h1>ContentCMS</h1>
+    </div>
+    <div class="header__user">
+      <span>Администратор</span>
+    </div>
+  </header>
+
+  <!-- Боковая навигация -->
+  <nav class="sidebar">
+    <ul class="sidebar__menu">
+      <li class="sidebar__item sidebar__item--active">
+        <a href="#articles">Статьи</a>
+      </li>
+      <li class="sidebar__item">
+        <a href="#categories">Категории</a>
+      </li>
+      <li class="sidebar__item">
+        <a href="#authors">Авторы</a>
+      </li>
+      <li class="sidebar__item">
+        <a href="#moderation">Модерация</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Основной контент -->
+  <main class="main">
+
+    <!-- Раздел статей -->
+    <section id="articles" class="section">
+      <header class="section__header">
+        <h2>Статьи</h2>
+        <div class="section__controls">
+          <input type="text" id="searchInput" placeholder="Поиск по названию...">
+          <select id="statusFilter">
+            <option value="">Все статусы</option>
+            <option value="published">Опубликовано</option>
+            <option value="draft">Черновик</option>
+            <option value="pending">На модерации</option>
+          </select>
+          <select id="categoryFilter">
+            <option value="">Все категории</option>
+          </select>
+          <select id="sortSelect">
+            <option value="date-desc">Сначала новые</option>
+            <option value="date-asc">Сначала старые</option>
+            <option value="title-asc">По названию А-Я</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Карточки статей -->
+      <section id="articlesList" class="articles-grid">
+        <!-- сюда render.js вставит карточки -->
+      </section>
+    </section>
+
+    <!-- Раздел авторов — таблица -->
+    <section id="authors" class="section">
+      <header class="section__header">
+        <h2>Авторы</h2>
+      </header>
+
+      <table class="table">
+        <caption>Список авторов системы</caption>
+        <thead>
+          <tr>
+            <th scope="col">Имя</th>
+            <th scope="col">Email</th>
+            <th scope="col">Роль</th>
+            <th scope="col">Статей</th>
+            <th scope="col">Дата регистрации</th>
+          </tr>
+        </thead>
+        <tbody id="authorsTable">
+          <!-- сюда render.js вставит строки -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Раздел модерации -->
+    <section id="moderation" class="section">
+      <header class="section__header">
+        <h2>Модерация</h2>
+        <span id="pendingCount" class="badge"></span>
+      </header>
+
+      <section id="moderationList" class="moderation-list">
+        <!-- сюда render.js вставит статьи на модерации -->
+      </section>
+    </section>
+
+  </main>
+
+  <!-- Боковая панель статистики -->
+  <aside class="aside">
+    <section class="stats">
+      <h3>Статистика</h3>
+      <ul class="stats__list" id="statsList">
+        <!-- сюда render.js вставит статистику -->
+      </ul>
+    </section>
+
+    <section class="categories-panel">
+      <h3>Категории</h3>
+      <ul id="categoriesList">
+        <!-- сюда render.js вставит категории -->
+      </ul>
+    </section>
+  </aside>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <address>
+      ContentCMS — система управления контентом
+    </address>
+    <small>
+      <time datetime="2026">© 2026</time> Все права защищены
+    </small>
+  </footer>
+
+  <!-- Подключаем скрипты строго в таком порядке -->
+  <script src="data.js"></script>
+  <script src="render.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
